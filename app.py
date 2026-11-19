@@ -17,7 +17,7 @@ from sentence_transformers import SentenceTransformer
 
 from indexing import EMBED_MODEL, build_corpus
 
-MODEL = "qwen/qwen3.6-27b"   # free on Groq
+MODEL = "openai/gpt-oss-120b"   # free on Groq
 TOP_K = 5
 MAX_CONTEXT_CHARS = 6000
 MAX_ANSWER_TOKENS = 1500
