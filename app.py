@@ -17,10 +17,10 @@ from sentence_transformers import SentenceTransformer
 
 from indexing import EMBED_MODEL, build_corpus
 
-MODEL = "llama-3.3-70b-versatile"   # free on Groq
+MODEL = "openai/gpt-oss-120b"   # free on Groq
 TOP_K = 5
 MAX_CONTEXT_CHARS = 6000
-MAX_ANSWER_TOKENS = 1500
+MAX_ANSWER_TOKENS = 4000
 MAX_HISTORY_CHARS = 1500    # per earlier message, so long chats don't eat the token budget
 
 # Chunks scoring below this cosine similarity are treated as "not actually
@@ -153,6 +153,7 @@ LANGUAGE RULE: Detect the language of the user's question and respond in that sa
             messages=messages,
             temperature=0.3,
             max_tokens=MAX_ANSWER_TOKENS,
+            reasoning_effort="low",
         )
     except groq.RateLimitError:
         return "⚠️ The free AI service is busy right now (rate limit). Please wait a minute and try again."
